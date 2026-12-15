@@ -1,0 +1,101 @@
+openapi: 3.0.4
+info:
+  title: Sports Teams
+  description: >-
+    Sports Teams returns facts about every current team in the NBA, NFL, MLB,
+    NHL, MLS and WNBA: league, sport, city, home venue and year founded. Search
+    by team name, nickname or city, or list every team in a league. Paid plans
+    add venue capacity, the official website and team nicknames. Facts only: no
+    live scores, schedules or player stats.
+  termsOfService: https://apiverve.com/terms/
+  contact:
+    name: APIVerve Support
+    email: hello@apiverve.com
+    url: https://apiverve.com/contact
+  version: 1.0.0
+externalDocs:
+  description: Learn more about APIVerve
+  url: https://docs.apiverve.com?utm_source=openapi
+servers:
+  - url: https://api.apiverve.com/
+paths:
+  /v1/sportsteams:
+    get:
+      summary: Sports Teams
+      description: Get a team by name, nickname or city, or every team in a league
+      operationId: sportsteams
+      parameters:
+        - name: name
+          in: query
+          schema:
+            type: string
+          required: false
+          description: >-
+            Team name, nickname or city, e.g. Lakers, Bronx Bombers or Boston.
+            Use name, league or both
+          example: Lakers
+        - name: league
+          in: query
+          schema:
+            type: string
+          required: false
+          description: 'League: nba, nfl, mlb, nhl, mls or wnba'
+          example: nba
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    description: status
+                  error:
+                    type: string
+                    description: error
+                  data:
+                    type: object
+                    description: data
+              example:
+                status: ok
+                error: null
+                data:
+                  query: Lakers
+                  league: null
+                  count: 1
+                  teams:
+                    - id: tm_0soq2b34
+                      name: Los Angeles Lakers
+                      league: NBA
+                      leagueName: National Basketball Association
+                      sport: basketball
+                      city: Los Angeles
+                      venue: Crypto.com Arena
+                      founded: 1946
+                      description: American professional basketball team
+                      capacity: 19060
+                      website: http://www.nba.com/lakers/
+                      nicknames:
+                        - Lakers
+                        - Purple and Gold
+                        - L.A. Lakers
+                        - LA Lakers
+                        - Minneapolis Lakers
+                        - The Lake Show
+                  dataAsOf: '2026-12-04'
+        '401':
+          description: Your request was not authorized, or your API Key was invalid
+        '404':
+          description: Requested resource was not found
+        '500':
+          description: A server error has occurred, try again later
+components:
+  securitySchemes:
+    api_key:
+      type: apiKey
+      name: x-api-key
+      in: header
+security:
+  - api_key: []
